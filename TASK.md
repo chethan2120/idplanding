@@ -1,0 +1,21 @@
+# Task / Change Log
+
+- 2026-12-02: Created as a separate repo from the website. Next.js 16 static export, Tailwind 4, GSAP + Lenis, no backend.
+- Shared from the website: price config, phone rules, form validation hooks, Field/PhoneField/Accordion, brand tokens, client media subset.
+- Built the full landing in Vidimize order: hero film, proof marquee, still→film example wipe, 3 steps, free-preview form → WhatsApp, styles panels, pricing + bundles, beyond the reel, recent films, studio note, FAQ, final CTA, footer.
+- Glass header (theme flips over light/dark sections), floating WhatsApp orb, film grain, mint atmosphere on light sections.
+- SEO: title/description/OG, canonical from NEXT_PUBLIC_SITE_URL, JSON-LD (ProfessionalService, Services/Offers, FAQPage), sitemap, robots, 404.
+- Hosting: `.htaccess` (Hostinger) + `vercel.json`.
+- 2026-12-02: Property Reel Plus: added missing PDF line "Branding and campaign-ready format" (packages.ts, same as website). Structure re-checked against live Vidimize page: matches.
+- 2026-12-02: Floating WhatsApp now always visible from first load to the footer (no longer waits for the hero or hides over the form/final CTA); "Chat on WhatsApp" label from md up; uses the landing-specific opener so leads are traceable.
+- 2026-12-02: Floating WhatsApp is now icon-only and larger (64px phones / 72px desktop, white logo on WhatsApp green).
+- 2026-12-04: Client PDF (04.12.2026 proposed changes): hero now plays Ghana → Villa 4BHK → Uganda → RAK → Azaiba in turn (9s each, crossfade, project name in HUD); "Same renders" example switched to RAK in a 9:16 frame; Styles rebuilt as six playable 9:16 cards from IDP's proposal (Façade Reveal/Fujairah, Walkthrough/Villa 5BHK, Interior/Azaiba, Aerial/Ghana, Masterplan/RAK, Launch/Salalah); calligraphic swash capitals removed site-wide and gradient italics padded so no heading letters overlap or get cropped. New clips are 18s 1080p cut-downs made with macOS avconvert from website/public/media.
+- 2026-12-07: Client round 2: WhatsApp number live (+971 54 779 8577); six styles renamed with the client's clips (`public/media/styles`, no audio track; captions cut from Dynamic Space Transition); hero plays full 20–25s glimpses; "Same renders" now the client's Villa 5BHK clip (1:1), wipe labels put on the correct sides; image-link field removed from the preview form (images go in the WhatsApp chat). Old clips removed.
+- 2026-12-07: Removed the REC timecode pill from the hero.
+- 2026-12-07: Hero eyebrow and the "Same renders" labels/sound button sit on dark pills so they stay readable over bright footage.
+- 2026-12-07: "Same renders" stays on VILLA 2 (RAK was tried and reverted), now with the client's original stream; sound button moved below the frame so it never covers the film's captions.
+- 2026-12-07: Hero and style clips now carry the original video streams (no re-encode). Villa 4BHK is the exception: our only copy is 1012x1080 at 0.8 Mbps, so it is upscaled and sharpened; needs the client's original.
+- 2026-12-08: Client PDF (08.12.2026 website comment): headline "Your vision, in motion."; logo line "by IDP"; UAE & GCC and audience limits removed (hero, footer, meta, schema); hero Villa 4BHK replaced by a 20s lossless cut of Al Namaa; "Same renders" is now a hover image/video slider (no scroll pin; auto-sweep on touch); preview form has link + attachments (files are sent by the visitor in WhatsApp, no upload); reels are vertical & landscape in 24–48 hours; campaigns removed from the FAQ; Ghana and Uganda added to recent films; skip link now reads "Back to top".
+- 2026-12-08: Preview form: attachments field removed, image link only (still optional).
+- 2026-12-19: Fix: featured price card border keyframe renamed `spin` -> `spin-border` (Tailwind's own `spin` replaced it, so the whole lime ring rotated and cut lines across the card). JSON-LD `priceRange` now built from packages.ts. No design change.
+- 2026-12-19: Arabic preview: language switch in the header (English / العربية), full Arabic page at /ar/ (RTL, IBM Plex Sans Arabic, text from the client PDF; drafts marked), and a review page at /translation-sheet/ (preview only, remove before going live). Arabic sizes tuned to match the English layout. English page unchanged.
