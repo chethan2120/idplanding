@@ -19,3 +19,4 @@
 - 2026-12-08: Preview form: attachments field removed, image link only (still optional).
 - 2026-12-19: Fix: featured price card border keyframe renamed `spin` -> `spin-border` (Tailwind's own `spin` replaced it, so the whole lime ring rotated and cut lines across the card). JSON-LD `priceRange` now built from packages.ts. No design change.
 - 2026-12-19: Arabic preview: language switch in the header (English / العربية), full Arabic page at /ar/ (RTL, IBM Plex Sans Arabic, text from the client PDF; drafts marked), and a review page at /translation-sheet/ (preview only, remove before going live). Arabic sizes tuned to match the English layout. English page unchanged.
+- 2026-12-21: Arabic ticker: the strip cut off the dots under a final "ي" (ميداني and صوتي read as ميدانى / صوتى). Added vertical room in Arabic only; text, strip height and English page unchanged.
