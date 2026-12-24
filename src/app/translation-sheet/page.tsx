@@ -52,7 +52,7 @@ const SAMPLES: Record<string, (d: Dict) => unknown[]> = {
   "pricing.bundleEach": () => [750],
   "pricing.bundleVs": () => [5, 4750],
   "pricing.bundleSave": () => [1000],
-  "campaigns.price": () => [1500],
+  "campaigns.price": () => [6500],
 };
 
 type Row = { path: string; en: string; ar: string; note?: Note };

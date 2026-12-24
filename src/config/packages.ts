@@ -8,6 +8,8 @@ export type Pack = {
   name: string;
   internalName: string;
   price: number;
+  /** Regular price shown struck through while `price` is a limited offer. */
+  regularPrice?: number;
   summary: string;
   features: string[];
   delivery: string;
@@ -23,9 +25,12 @@ export const REEL: Pack = {
   id: "reel",
   code: "Pack 01",
   tag: "For social",
+  badge: "Special launch offer",
   name: "Property Reel",
   internalName: "Render Reel",
+  // Client pricing review (24.12.2026): 950 kept for now as a launch offer, regular price 1,750 shown struck through.
   price: 950,
+  regularPrice: 1750,
   summary: "Your renders turned into a finished film, ready to post.",
   features: [
     "20–25 second film, vertical & landscape",
@@ -45,7 +50,7 @@ export const REEL_PLUS: Pack = {
   badge: "Best value",
   name: "Property Reel Plus",
   internalName: "Render Reel Plus",
-  price: 1450,
+  price: 2250,
   summary: "Your film with branding and a professional voice.",
   features: [
     "Everything in Property Reel",
@@ -70,41 +75,9 @@ export const BUNDLES = [
 }));
 export const BUNDLE_VALIDITY_DAYS = 60;
 
-export const VISUALS_6: Pack = {
-  id: "visuals-6",
-  code: "Pack 03",
-  tag: "Concept visuals",
-  name: "Concept Visuals 6",
-  internalName: "Image Plus 1",
-  price: 1500,
-  summary: "Six photoreal interior or exterior images from your drawings, checked by our architects.",
-  features: [
-    "6 photoreal renders, exterior or interior",
-    "Architect-checked against your drawings",
-    "Culturally accurate people where needed",
-    "High-resolution files for print and web",
-  ],
-  delivery: "Delivered in 24 hours",
-  revisions: "One revision",
-  cta: "Send my drawings",
-  waMessage: "",
-};
-
-export const VISUALS_10: Pack = {
-  ...VISUALS_6,
-  id: "visuals-10",
-  code: "Pack 04",
-  name: "Concept Visuals 10",
-  internalName: "Image Plus 2",
-  price: 2150,
-  summary: "Ten images, same quality and architect check.",
-  features: ["10 photoreal renders, exterior or interior", ...VISUALS_6.features.slice(1)],
-  delivery: "Delivered in 24–48 hours",
-};
-
 export const LAUNCH: Pack = {
   id: "launch",
-  code: "Pack 05",
+  code: "Pack 03",
   tag: "Campaign",
   badge: "Recommended for launches",
   name: "Launch Campaign",
@@ -126,7 +99,7 @@ export const LAUNCH: Pack = {
 
 export const SIGNATURE: Pack = {
   id: "signature",
-  code: "Pack 06",
+  code: "Pack 04",
   tag: "Campaign",
   name: "Signature Campaign",
   internalName: "Signature Campaign",
@@ -146,14 +119,12 @@ export const SIGNATURE: Pack = {
 };
 
 // Prefilled WhatsApp messages (docs/06), built from prices so they never drift.
-REEL.waMessage = `Hi, I'd like to order a Property Reel (${formatAED(REEL.price)}).`;
+REEL.waMessage = `Hi, I'd like to order a Property Reel at the launch offer (${formatAED(REEL.price)}).`;
 REEL_PLUS.waMessage = `Hi, I'd like to order a Property Reel Plus (${formatAED(REEL_PLUS.price)}).`;
-VISUALS_6.waMessage = `Hi, I'd like Concept Visuals – 6 images (${formatAED(VISUALS_6.price)}). I'll send my drawings.`;
-VISUALS_10.waMessage = `Hi, I'd like Concept Visuals – 10 images (${formatAED(VISUALS_10.price)}). I'll send my drawings.`;
 LAUNCH.waMessage = `Hi, I'd like to plan a Launch Campaign (${formatAED(LAUNCH.price)}).`;
 SIGNATURE.waMessage = `Hi, I'd like to plan a Signature Campaign (${formatAED(SIGNATURE.price)}).`;
 
-export const ALL_PACKS = [REEL, REEL_PLUS, VISUALS_6, VISUALS_10, LAUNCH, SIGNATURE];
+export const ALL_PACKS = [REEL, REEL_PLUS, LAUNCH, SIGNATURE];
 
 export const FREE_PREVIEW = {
   seconds: 10,
@@ -181,7 +152,6 @@ export const SERVICE_OPTIONS = [
   REEL.name,
   REEL_PLUS.name,
   "Property Reel bundle (5 or 10)",
-  "Concept Visuals",
   LAUNCH.name,
   SIGNATURE.name,
   "Branding or other studio work",

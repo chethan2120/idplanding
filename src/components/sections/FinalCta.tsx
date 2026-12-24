@@ -5,10 +5,13 @@ import { MEDIA } from "@/config/site";
 import { WhatsAppButton } from "@/components/ui/Button";
 import { getDict, type Lang } from "@/i18n";
 import { gsap, useGSAP, MQ } from "@/lib/gsap";
+import { useInViewVideo } from "@/hooks/useInViewVideo";
 
 export default function FinalCta({ lang }: { lang: Lang }) {
   const t = getDict(lang);
   const root = useRef<HTMLElement>(null);
+  const film = useRef<HTMLVideoElement>(null);
+  useInViewVideo(film);
 
   useGSAP(
     () => {
@@ -29,7 +32,7 @@ export default function FinalCta({ lang }: { lang: Lang }) {
   return (
     <section ref={root} data-theme="dark" className="relative isolate overflow-hidden bg-ink" aria-labelledby="cta-title">
       <div data-cta-film className="absolute inset-0 -z-10">
-        <video className="size-full object-cover" src={MEDIA.finalFilm} poster={MEDIA.finalPoster} autoPlay muted loop playsInline preload="none" aria-hidden />
+        <video ref={film} className="size-full object-cover" src={MEDIA.finalFilm} poster={MEDIA.finalPoster} muted loop playsInline preload="none" aria-hidden />
         <div className="absolute inset-0 bg-ink/65" />
         <div className="absolute inset-0 bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,transparent,rgba(21,23,19,0.85))]" />
       </div>

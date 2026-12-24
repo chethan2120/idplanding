@@ -10,7 +10,7 @@ Build with clear placeholders until answered. Never guess.
 
 ## Pricing & terms (same as website)
 - [ ] Meaning of the `*` after package names in the pricing PDF
-- [ ] On-site names: Property Reel / Reel Plus / Concept Visuals 6·10, or the internal Render Reel / Image Plus names?
+- [ ] On-site names: Property Reel / Reel Plus, or the internal Render Reel names?
 - [ ] VAT included or excluded? Payment method for bundles (payment link, invoice, transfer)?
 - [ ] Render Reel Plus: vertical or widescreen, or both?
 - [ ] Free preview: confirm one per company, 10 seconds, watermark (12–24 hours confirmed)
@@ -35,6 +35,14 @@ Build with clear placeholders until answered. Never guess.
 - [ ] Domain: idpaistudio.com is the client's pick, not bought yet. When live, set `NEXT_PUBLIC_SITE_URL`
 - [ ] Al Namaa film: our only copy is 1.8 Mbps with a "www.idp-int.com" watermark across the middle. Needs a clean, full-quality export
 - [ ] Property Reel (AED 950): are both vertical and landscape included, or does the buyer choose one?
-- [ ] "Campaigns? NO.": applied to the FAQ. Should the "Visuals and launches" section (Launch / Signature Campaign) go too?
+- [x] "Campaigns? NO.": applied to the FAQ. Launch / Signature Campaign stay; Concept Visuals 6 and 10 removed (pricing review, 24.12.2026)
 - [x] Attachments: field removed from the preview form (2026-12-08), link only
-- [ ] Video hosting: hero films run up to about 10 Mbps as single files. Smooth playback on slow mobile needs lighter versions or a streaming service
+- [x] Video hosting: films re-encoded for the web on 24.12.2026 (hero capped at 5 Mbps, style cards cut to their 9:16 frame). A streaming service is still an option for very slow connections
+
+## Pricing review 24.12.2026
+- [x] Property Reel: AED 950 kept as a Special Launch Offer, regular AED 1,750 shown struck through
+- [x] Property Reel Plus: AED 1,450 → AED 2,250
+- [x] Concept Visuals 6 and 10 removed; Launch and Signature Campaign moved up, custom work full width below
+- [ ] When does the launch offer end? Until then the bundle savings stay worked out against AED 950 per reel
+- [ ] Launch and Signature Campaign are now labelled Pack 03 and Pack 04 (were 05 and 06). OK, or keep the old numbers?
+- [ ] Arabic wording for the new lines (badge “عرض الإطلاق الخاص”, shorter campaigns intro) is our draft

@@ -1,5 +1,6 @@
 "use client";
 
+import { useEffect } from "react";
 import { gsap, ScrollTrigger, SplitText, useGSAP, EASE, DUR, STAGGER, MQ } from "@/lib/gsap";
 
 /**
@@ -9,6 +10,16 @@ import { gsap, ScrollTrigger, SplitText, useGSAP, EASE, DUR, STAGGER, MQ } from 
  *  [data-blur]   blur-in, batched
  */
 export default function MotionRoot() {
+  // Mark sections that are off screen so their endless CSS loops can pause (see globals.css).
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (entries) => entries.forEach((e) => e.target.toggleAttribute("data-offscreen", !e.isIntersecting)),
+      { rootMargin: "10% 0px" },
+    );
+    document.querySelectorAll("main > section, footer").forEach((s) => io.observe(s));
+    return () => io.disconnect();
+  }, []);
+
   useGSAP(() => {
     const mm = gsap.matchMedia();
     mm.add(MQ.motion, () => {

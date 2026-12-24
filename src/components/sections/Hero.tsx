@@ -15,23 +15,45 @@ export default function Hero({ lang }: { lang: Lang }) {
   const root = useRef<HTMLElement>(null);
   const films = useRef<(HTMLVideoElement | null)[]>([]);
   const [active, setActive] = useState(0);
+  const activeRef = useRef(0);
+  const inView = useRef(true);
 
   // Play the active film from the start, pause the rest, and move on when it ends (MAX_SECONDS at the latest).
   useEffect(() => {
+    activeRef.current = active;
     films.current.forEach((v, i) => {
       if (!v) return;
       if (i === active) {
         v.currentTime = 0;
-        v.play().catch(() => {});
+        if (inView.current) v.play().catch(() => {});
       } else {
         v.pause();
       }
     });
+    // Fetch the next film a few seconds in, so the one on screen gets the whole connection first.
     const next = films.current[(active + 1) % HERO_FILMS.length];
-    if (next) next.preload = "auto";
+    const pre = window.setTimeout(() => next && (next.preload = "auto"), 6000);
     const t = window.setTimeout(() => setActive((a) => (a + 1) % HERO_FILMS.length), MAX_SECONDS * 1000);
-    return () => window.clearTimeout(t);
+    return () => {
+      window.clearTimeout(pre);
+      window.clearTimeout(t);
+    };
   }, [active]);
+
+  // Pause the film once the hero has scrolled away (frees the decoder for the rest of the page), resume on return.
+  useEffect(() => {
+    const el = root.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => {
+      inView.current = e.isIntersecting;
+      const v = films.current[activeRef.current];
+      if (!v) return;
+      if (e.isIntersecting) v.play().catch(() => {});
+      else v.pause();
+    });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
 
   const film = HERO_FILMS[active];
   const filmText = t.hero.films[active];

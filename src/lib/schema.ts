@@ -1,5 +1,5 @@
 import { ADDRESS, EMAIL, PARENT_NAME, PARENT_URL, PHONE, SITE_NAME, SITE_URL } from "@/config/site";
-import { ALL_PACKS, BUNDLES, LAUNCH, REEL, REEL_PLUS, SIGNATURE, VISUALS_10, VISUALS_6, formatAED } from "@/config/packages";
+import { ALL_PACKS, BUNDLES, LAUNCH, REEL, REEL_PLUS, SIGNATURE, formatAED } from "@/config/packages";
 import { getDict, type Lang } from "@/i18n";
 
 // Built from packages.ts so it follows any price change.
@@ -13,8 +13,6 @@ export const landingSchema = (lang: Lang) => {
   const services = [
     [REEL, t.pricing.reel],
     [REEL_PLUS, t.pricing.reelPlus],
-    [VISUALS_6, t.campaigns.visuals6],
-    [VISUALS_10, t.campaigns.visuals10],
     [LAUNCH, t.campaigns.launch],
     [SIGNATURE, t.campaigns.signature],
   ] as const;

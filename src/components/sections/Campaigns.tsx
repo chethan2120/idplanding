@@ -1,5 +1,5 @@
 import { Check } from "lucide-react";
-import { LAUNCH, SIGNATURE, VISUALS_10, VISUALS_6, type Pack } from "@/config/packages";
+import { LAUNCH, SIGNATURE, type Pack } from "@/config/packages";
 import { WhatsAppButton } from "@/components/ui/Button";
 import { getDict, type Dict, type Lang } from "@/i18n";
 import Eyebrow from "@/components/shared/Eyebrow";
@@ -68,11 +68,9 @@ export default function Campaigns({ lang }: { lang: Lang }) {
         </div>
 
         <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-4">
-          <Card pack={VISUALS_6} txt={t.campaigns.visuals6} lang={lang} image="/media/projects/kathban.jpg" />
-          <Card pack={VISUALS_10} txt={t.campaigns.visuals10} lang={lang} image="/media/projects/dawn-properties.jpg" />
           <Card pack={LAUNCH} txt={t.campaigns.launch} lang={lang} image="/media/projects/diriyah-gate-1.jpg" wide />
           <Card pack={SIGNATURE} txt={t.campaigns.signature} lang={lang} image="/media/projects/azura-marasi.jpg" wide />
-          <article data-reveal className="flex flex-col justify-between gap-6 rounded-[24px] border border-dashed border-ivory/20 p-6 md:p-8 lg:col-span-2">
+          <article data-reveal className="flex flex-col justify-between gap-6 rounded-[24px] border border-dashed border-ivory/20 p-6 md:col-span-2 md:p-8 lg:col-span-4 lg:flex-row lg:items-end">
             <div>
               <p className="t-label text-mute-d">{t.campaigns.customLabel}</p>
               <p className="mt-4 text-2xl font-medium tracking-tight md:text-3xl">{t.campaigns.customTitle}</p>
@@ -80,7 +78,7 @@ export default function Campaigns({ lang }: { lang: Lang }) {
                 {t.campaigns.customText}
               </p>
             </div>
-            <WhatsAppButton lang={lang} message={t.msg.custom} variant="ghost" icon="arrow" className="self-start">
+            <WhatsAppButton lang={lang} message={t.msg.custom} variant="ghost" icon="arrow" className="shrink-0 self-start lg:self-auto">
               {t.campaigns.customCta}
             </WhatsAppButton>
           </article>

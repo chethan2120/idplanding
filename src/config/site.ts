@@ -35,11 +35,11 @@ export const AWARD = {
 
 // Hero plays these 20–25 second glimpses in full, one after another (client PDF + Final.zip, 04.12.2026).
 export const HERO_FILMS = [
-  { title: "Ghana Mixed-Use Development", place: "Accra, Ghana", src: "/media/styles/cinematic.mp4", poster: "/media/styles/cinematic.jpg" },
+  { title: "Ghana Mixed-Use Development", place: "Accra, Ghana", src: "/media/glimpses/ghana-mixed-use.mp4", poster: "/media/styles/cinematic.jpg" },
   { title: "Al Namaa Business Park", place: "Muscat, Oman", src: "/media/glimpses/al-namaa-business-park.mp4", poster: "/media/glimpses/al-namaa-business-park.jpg" },
-  { title: "Resort & Wellness Center", place: "Uganda", src: "/media/styles/lifestyle-and-human-experience.mp4", poster: "/media/styles/lifestyle-and-human-experience.jpg" },
+  { title: "Resort & Wellness Center", place: "Uganda", src: "/media/glimpses/resort-wellness-uganda.mp4", poster: "/media/styles/lifestyle-and-human-experience.jpg" },
   { title: "RAK Mixed-Use Development", place: "Ras Al Khaimah, UAE", src: "/media/glimpses/rak-mixed-use.mp4", poster: "/media/glimpses/rak-mixed-use.jpg" },
-  { title: "Azaiba Mixed-Use Development", place: "Muscat, Oman", src: "/media/styles/architecture-flythrough.mp4", poster: "/media/styles/architecture-flythrough.jpg" },
+  { title: "Azaiba Mixed-Use Development", place: "Muscat, Oman", src: "/media/glimpses/azaiba-mixed-use.mp4", poster: "/media/styles/architecture-flythrough.jpg" },
 ] as const;
 
 export const MEDIA = {

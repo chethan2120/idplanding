@@ -1,7 +1,7 @@
 // English page text. Built from the existing config so the English page stays exactly as it was.
 import { ADDRESS, AWARD, EMAIL, HERO_FILMS, OFFICES, PARENT_NAME, PHONE_DISPLAY, SITE_NAME } from "../config/site";
 import { FAQ, MSG, NAV, PROOF, PROJECT_TYPES, RECENT, STEPS, STYLES } from "../config/content";
-import { BUNDLES, BUNDLE_VALIDITY_DAYS, FREE_PREVIEW, LAUNCH, PRICE_NOTE, REEL, REEL_PLUS, SIGNATURE, VISUALS_10, VISUALS_6, formatAED, type Pack } from "../config/packages";
+import { BUNDLES, BUNDLE_VALIDITY_DAYS, FREE_PREVIEW, LAUNCH, PRICE_NOTE, REEL, REEL_PLUS, SIGNATURE, formatAED, type Pack } from "../config/packages";
 import { PHONE_COUNTRIES } from "../config/phone-countries";
 
 const pack = (p: Pack) => ({
@@ -173,6 +173,7 @@ export const en = {
     },
     currencyAfter: false,
     perProject: "Per project",
+    regularPrice: "Regular price",
     packCta: (cta: string, price: number) => `${cta} · ${formatAED(price)}`,
     reel: pack(REEL),
     reelPlus: pack(REEL_PLUS),
@@ -192,10 +193,8 @@ export const en = {
     eyebrow: "Beyond the reel",
     title1: "VISUALS AND LAUNCHES.",
     title2: "When one film isn't enough.",
-    lead: "Photoreal images from your drawings, and full campaigns for project launches. Same studio, same architect check.",
+    lead: "Full campaigns for project launches. Same studio, same architect check.",
     price: formatAED,
-    visuals6: pack(VISUALS_6),
-    visuals10: pack(VISUALS_10),
     launch: pack(LAUNCH),
     signature: pack(SIGNATURE),
     customLabel: "Custom work",

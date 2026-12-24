@@ -36,6 +36,13 @@ function PackCard({ pack, txt, featured, lang }: { pack: Pack; txt: PackText; fe
         {!t.pricing.currencyAfter && currency}
         <CountUp value={pack.price} className="text-6xl font-semibold tracking-[-0.04em] tabular-nums md:text-7xl" />
         {t.pricing.currencyAfter && currency}
+        {pack.regularPrice && (
+          // Launch offer: the regular price sits struck through beside the offer price.
+          <s className={cn("ms-1 self-start text-2xl font-medium tracking-tight tabular-nums decoration-2 md:text-3xl", featured ? "text-mute-d" : "text-mute-l")}>
+            <span className="sr-only">{t.pricing.regularPrice}: </span>
+            {pack.regularPrice.toLocaleString("en-US")}
+          </s>
+        )}
       </p>
       <p className={cn("t-label mt-2", featured ? "text-mute-d" : "text-mute-l")}>{t.pricing.perProject}</p>
       <p className={cn("mt-6 max-w-sm leading-relaxed", featured ? "text-ivory/80" : "text-mute-l")}>{txt.summary}</p>

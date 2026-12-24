@@ -7,6 +7,7 @@ import Eyebrow from "@/components/shared/Eyebrow";
 import Atmosphere from "@/components/shared/Atmosphere";
 import { gsap, prefersReducedMotion, useGSAP, EASE, MQ } from "@/lib/gsap";
 import { getDict, type Lang } from "@/i18n";
+import { useInViewVideo } from "@/hooks/useInViewVideo";
 
 const REST = 50;
 
@@ -24,6 +25,7 @@ export default function Example({ lang }: { lang: Lang }) {
   const range = useRef<HTMLInputElement>(null);
   const pos = useRef({ x: REST });
   const [muted, setMuted] = useState(true);
+  useInViewVideo(film);
 
   const paint = () => {
     const { x } = pos.current;
@@ -113,11 +115,10 @@ export default function Example({ lang }: { lang: Lang }) {
                 className="absolute inset-0 size-full object-cover"
                 src={MEDIA.exampleFilm}
                 poster={MEDIA.exampleStill}
-                autoPlay
                 muted
                 loop
                 playsInline
-                preload="metadata"
+                preload="none"
               />
               <span className="t-label absolute top-4 right-4 rounded-full bg-ink/65 px-3 py-1.5 text-ivory backdrop-blur" dir={t.dir}>{t.example.video}</span>
               {/* The still and its label are clipped together, so each label disappears with its side. */}

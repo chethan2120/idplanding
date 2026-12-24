@@ -1,7 +1,7 @@
 // Arabic page text: the client's manual translation (web arabic merg.pdf, 2026-12-19).
 // Lines the PDF does not cover are drafts, listed in ar-notes.ts for client approval. Prices come from packages.ts only.
 import type { Dict } from "./en";
-import { BUNDLES, BUNDLE_VALIDITY_DAYS, FREE_PREVIEW, LAUNCH, REEL, REEL_PLUS, SIGNATURE, VISUALS_10, VISUALS_6 } from "../config/packages";
+import { BUNDLES, BUNDLE_VALIDITY_DAYS, FREE_PREVIEW, LAUNCH, REEL, REEL_PLUS, SIGNATURE } from "../config/packages";
 
 const num = (n: number) => n.toLocaleString("en-US");
 /** Arabic counted noun: 950 درهماً, 1,000 درهم (numbers ending in 00 take the genitive). */
@@ -216,12 +216,13 @@ export const ar: Dict = {
     currency: (n: number) => `${dirham(n)} ${emirati(n)}`,
     currencyAfter: true,
     perProject: "لكل مشروع",
+    regularPrice: "السعر المعتاد",
     packCta: (cta: string, price: number) => `${cta} — ${money(price)}`,
     reel: {
       code: "الباقة 01 — مخصّصة لمنصات التواصل الاجتماعي",
       tag: "",
       showTag: false,
-      badge: "",
+      badge: "عرض الإطلاق الخاص",
       name: "فيلم عقاري قصير",
       summary: "نحوّل تصاميمك إلى فيلم متكامل، جاهز للنشر.",
       features: [
@@ -232,7 +233,7 @@ export const ar: Dict = {
       delivery: DELIVERY_24_48,
       revisions: ONE_REVISION,
       cta: "اطلب فيلمك العقاري",
-      waMessage: `مرحباً، أرغب في طلب فيلم عقاري قصير (${money(REEL.price)}).`,
+      waMessage: `مرحباً، أرغب في طلب فيلم عقاري قصير بسعر عرض الإطلاق (${money(REEL.price)}).`,
     },
     reelPlus: {
       code: "الباقة 02",
@@ -273,46 +274,10 @@ export const ar: Dict = {
     eyebrow: "أكثر من مجرد فيلم",
     title1: "حين لا يكفي فيلم واحد...",
     title2: "نصنع لمشروعك حضوراً متكاملاً.",
-    lead: "نحوّل مخططاتك إلى صور تحاكي الواقع، ونبتكر حملات متكاملة لإطلاق مشاريعك. استوديو واحد، ودقّة معمارية في كل تفصيلة.",
+    lead: "نبتكر حملات متكاملة لإطلاق مشاريعك. استوديو واحد، ودقّة معمارية في كل تفصيلة.",
     price: moneyLong,
-    visuals6: {
-      code: "الباقة 03 — التصوّرات المعمارية",
-      tag: "",
-      showTag: false,
-      badge: "",
-      name: "6 صور معمارية واقعية",
-      summary: "نحوّل مخططاتك إلى ست صور داخلية أو خارجية تحاكي الواقع، بمراجعة دقيقة من معماريينا.",
-      features: [
-        "6 صور معمارية واقعية داخلية أو خارجية.",
-        "مراجعة معمارية للتأكد من مطابقة المخططات.",
-        "إضافة أشخاص بما يتناسب مع الثقافة المحلية عند الحاجة.",
-        "ملفات عالية الدقة للطباعة والنشر الرقمي.",
-      ],
-      delivery: "التسليم خلال 24 ساعة.",
-      revisions: ONE_REVISION,
-      cta: "أرسل مخططاتي",
-      waMessage: `مرحباً، أرغب في باقة 6 صور معمارية واقعية (${money(VISUALS_6.price)}). سأرسل مخططاتي.`,
-    },
-    visuals10: {
-      code: "الباقة 04 — التصوّرات المعمارية",
-      tag: "",
-      showTag: false,
-      badge: "",
-      name: "10 صور معمارية واقعية",
-      summary: "عشر صور تُبرز مشروعك من زوايا متعددة، بالجودة ذاتها والمراجعة المعمارية الدقيقة.",
-      features: [
-        "10 صور معمارية واقعية داخلية أو خارجية.",
-        "مراجعة معمارية للتأكد من مطابقة المخططات.",
-        "إضافة أشخاص بما يتناسب مع الثقافة المحلية عند الحاجة.",
-        "ملفات عالية الدقة للطباعة والنشر الرقمي.",
-      ],
-      delivery: DELIVERY_24_48,
-      revisions: ONE_REVISION,
-      cta: "أرسل مخططاتي",
-      waMessage: `مرحباً، أرغب في باقة 10 صور معمارية واقعية (${money(VISUALS_10.price)}). سأرسل مخططاتي.`,
-    },
     launch: {
-      code: "الباقة 05 — الحملات التسويقية",
+      code: "الباقة 03 — الحملات التسويقية",
       tag: "",
       showTag: false,
       badge: "الخيار الموصى به لإطلاق المشاريع",
@@ -331,7 +296,7 @@ export const ar: Dict = {
       waMessage: `مرحباً، أرغب في التخطيط لحملة إطلاق المشروع (${money(LAUNCH.price)}).`,
     },
     signature: {
-      code: "الباقة 06 — الحملات التسويقية",
+      code: "الباقة 04 — الحملات التسويقية",
       tag: "",
       showTag: false,
       badge: "",
